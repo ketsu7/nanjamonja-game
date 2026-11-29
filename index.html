@@ -474,6 +474,9 @@
       padding: 8px;
       text-align: center;
       background: #f7f0e4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .gallery-item img {
       width: 100%;
@@ -488,11 +491,26 @@
       font-size: 0.88rem;
       margin-top: 6px;
       color: #3b2f2f;
+      word-break: break-all;
     }
     .gallery-author {
       font-size: 0.74rem;
       color: #7a6652;
       margin-top: 2px;
+      margin-bottom: 8px;
+    }
+    .btn-download-single {
+      background-color: #e8decb;
+      color: #4a3525;
+      border: 1px solid #c4b59b;
+      border-bottom: 3px solid #b5a388;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      width: 100%;
+    }
+    .btn-download-single:active {
+      border-bottom-width: 1px;
     }
     .result-actions {
       display: flex;
@@ -656,7 +674,7 @@
 
     <div class="result-actions">
       <button class="btn-secondary" onclick="downloadGalleryImage()" style="width: 100%; padding: 12px;">
-        📸 キャラ図鑑を1枚の画像で保存
+        📸 全員まとめて図鑑で保存
       </button>
       <button class="btn-primary" onclick="resetToSetup()">
         最初の画面に戻る
@@ -1116,12 +1134,70 @@
         const item = document.createElement("div");
         item.className = "gallery-item";
         item.innerHTML = `
-          <img src="${c.dataUrl}" alt="${savedName}">
-          <div class="gallery-name">${savedName}</div>
-          <div class="gallery-author">作：${c.author}</div>
+          <div>
+            <img src="${c.dataUrl}" alt="${savedName}">
+            <div class="gallery-name">${savedName}</div>
+            <div class="gallery-author">作：${c.author}</div>
+          </div>
+          <button class="btn-download-single" onclick="downloadSingleCard(${idx})">💾 保存</button>
         `;
         gallery.appendChild(item);
       });
+    }
+
+    // --- 個別キャラカードを1枚のPNG画像としてダウンロード ---
+    function downloadSingleCard(idx) {
+      const c = characters[idx];
+      if (!c) return;
+
+      const savedName = c.name || `キャラNo${idx + 1}`;
+      const exportCanvas = document.createElement("canvas");
+      const w = 440;
+      const h = 520;
+      exportCanvas.width = w;
+      exportCanvas.height = h;
+      const ectx = exportCanvas.getContext("2d");
+
+      // 外枠・クラフト背景
+      ectx.fillStyle = "#e6dcc8";
+      ectx.fillRect(0, 0, w, h);
+
+      // 厚紙カード本体
+      const m = 20;
+      ectx.fillStyle = "#fdf9f0";
+      ectx.fillRect(m, m, w - m * 2, h - m * 2);
+      ectx.strokeStyle = "#5c4738";
+      ectx.lineWidth = 6;
+      ectx.strokeRect(m, m, w - m * 2, h - m * 2);
+
+      const img = new Image();
+      img.onload = () => {
+        const imgPad = 40;
+        const imgSize = w - imgPad * 2;
+        ectx.fillStyle = "#ffffff";
+        ectx.fillRect(imgPad, imgPad, imgSize, imgSize);
+        ectx.strokeStyle = "#dfd3be";
+        ectx.lineWidth = 2;
+        ectx.strokeRect(imgPad, imgPad, imgSize, imgSize);
+        ectx.drawImage(img, imgPad, imgPad, imgSize, imgSize);
+
+        // 名前と作者
+        ectx.fillStyle = "#3b2f2f";
+        ectx.font = "bold 26px sans-serif";
+        ectx.textAlign = "center";
+        ectx.fillText(savedName, w / 2, imgPad + imgSize + 40, w - 60);
+
+        ectx.fillStyle = "#7a6652";
+        ectx.font = "18px sans-serif";
+        ectx.fillText(`作：${c.author}`, w / 2, imgPad + imgSize + 72, w - 60);
+
+        const safeFileName = savedName.replace(/[\\/:*?"<>|]/g, "_");
+        const link = document.createElement("a");
+        link.download = `${safeFileName}.png`;
+        link.href = exportCanvas.toDataURL("image/png");
+        link.click();
+      };
+      img.src = c.dataUrl;
     }
 
     // --- キャラ図鑑を1枚のPNG画像として生成・ダウンロード ---
