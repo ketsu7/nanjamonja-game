@@ -10,34 +10,41 @@
       touch-action: manipulation;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif;
-      background-color: #f4f1ea;
-      color: #333;
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e6dcc8;
+      background-image: radial-gradient(#d4c6ab 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #3b2f2f;
       margin: 0;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
     }
     h1 {
-      font-size: 1.3rem;
-      margin: 4px 0 12px;
-      color: #d9534f;
+      font-size: 1.35rem;
+      margin: 4px 0 14px;
+      color: #4a3525;
       text-align: center;
+      letter-spacing: 0.04em;
+      border-bottom: 2px dashed #c2b299;
+      padding-bottom: 8px;
     }
     .screen {
       display: none;
       width: 100%;
       max-width: 440px;
-      background: #fff;
+      background: #fdf9f0;
+      border: 2px solid #5c4738;
       border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 18px;
+      box-shadow: 0 6px 0 rgba(92, 71, 56, 0.22);
     }
     .screen.active {
       display: block;
     }
+
     /* 共通フォーム・ボタン */
     .setting-group {
       margin-bottom: 14px;
@@ -47,6 +54,7 @@
       font-weight: bold;
       margin-bottom: 6px;
       font-size: 0.9rem;
+      color: #4a3525;
     }
     .setting-row {
       display: flex;
@@ -63,10 +71,15 @@
     input[type="text"], select {
       width: 100%;
       padding: 10px 12px;
-      border: 2px solid #ddd;
+      border: 2px solid #bda98e;
       border-radius: 8px;
       font-size: 0.95rem;
-      background: #fff;
+      background: #fffdf9;
+      color: #3b2f2f;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #3d6b59;
     }
     .player-input-row input[type="text"] {
       flex: 1;
@@ -79,31 +92,34 @@
       font-size: 0.92rem;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.05s, opacity 0.15s;
+      transition: transform 0.05s, box-shadow 0.05s;
     }
     button:active {
-      transform: scale(0.97);
+      transform: translateY(2px);
     }
     .btn-primary {
-      background-color: #ff6b6b;
-      color: #fff;
+      background-color: #c85a32;
+      color: #fffdf9;
       width: 100%;
       font-size: 1.02rem;
       padding: 12px;
+      border-bottom: 4px solid #963f1f;
+    }
+    .btn-primary:active {
+      border-bottom-width: 2px;
     }
     .btn-secondary {
-      background-color: #4ecdc4;
-      color: #fff;
+      background-color: #3d6b59;
+      color: #fffdf9;
+      border-bottom: 4px solid #284a3d;
     }
-    .btn-outline {
-      background-color: #fff;
-      color: #555;
-      border: 2px solid #ccc;
-      width: 100%;
+    .btn-secondary:active {
+      border-bottom-width: 2px;
     }
     .btn-gray {
-      background-color: #e9ecef;
-      color: #495057;
+      background-color: #e8decb;
+      color: #4a3525;
+      border-bottom: 3px solid #c4b59b;
     }
     .btn-small {
       padding: 7px 10px;
@@ -116,27 +132,30 @@
       margin-top: 8px;
     }
     .player-tag {
-      background: #eef2f5;
-      padding: 6px 12px;
+      background: #efe6d5;
+      border: 1px solid #c9b99e;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      color: #4a3525;
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .player-tag span {
-      color: #888;
+      color: #9e7b56;
       font-weight: bold;
       cursor: pointer;
     }
     .info-box {
-      background: #fff9db;
+      background: #f4ebd9;
+      border: 1px dashed #bfa989;
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.84rem;
-      color: #664d03;
+      color: #594433;
       margin-bottom: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     /* ワンクッション待機画面 */
@@ -145,20 +164,20 @@
       padding: 36px 12px;
     }
     .handoff-icon {
-      font-size: 3.5rem;
+      font-size: 3.4rem;
       margin-bottom: 12px;
     }
     .handoff-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: bold;
-      color: #2b2d42;
-      margin-bottom: 8px;
+      color: #4a3525;
+      margin-bottom: 10px;
     }
     .handoff-sub {
-      font-size: 0.92rem;
-      color: #666;
+      font-size: 0.9rem;
+      color: #6b5645;
       margin-bottom: 28px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* お絵描き画面 */
@@ -167,27 +186,28 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      background: #f8f9fa;
+      background: #f2e8d5;
+      border: 1px solid #d4c3a7;
       padding: 8px 12px;
       border-radius: 10px;
     }
     .drawer-name {
       font-weight: bold;
-      font-size: 1rem;
-      color: #2b2d42;
+      font-size: 0.98rem;
+      color: #4a3525;
     }
     .timer-badge {
-      background: #ff6b6b;
-      color: #fff;
+      background: #3d6b59;
+      color: #fffdf9;
       padding: 4px 10px;
       border-radius: 20px;
       font-weight: bold;
-      font-size: 0.95rem;
-      min-width: 68px;
+      font-size: 0.92rem;
+      min-width: 66px;
       text-align: center;
     }
     .timer-badge.urgent {
-      background: #c92a2a;
+      background: #b83b2a;
       animation: pulse 0.6s infinite alternate;
     }
     @keyframes pulse {
@@ -197,12 +217,13 @@
     .canvas-wrapper {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border: 3px solid #333;
+      border: 3px solid #5c4738;
       border-radius: 14px;
       overflow: hidden;
       background: #ffffff;
       margin-bottom: 10px;
       position: relative;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.06);
     }
     canvas {
       display: block;
@@ -221,42 +242,45 @@
     }
     .color-palette {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .color-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       padding: 0;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #ccc;
+      border: 2px solid #fdf9f0;
+      box-shadow: 0 0 0 1px #b5a38b;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
     .color-btn.eraser-btn {
       background: #ffffff;
-      border: 1px solid #aaa;
+      border: 1px solid #99866e;
     }
     .color-btn.active {
-      box-shadow: 0 0 0 3px #333;
-      transform: scale(1.1);
+      box-shadow: 0 0 0 3px #4a3525;
+      transform: scale(1.12);
     }
     .size-palette {
       display: flex;
       gap: 4px;
     }
     .size-btn {
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      background: #f1f3f5;
-      color: #333;
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      background: #efe6d5;
+      color: #4a3525;
+      border: 1px solid #cbbba0;
     }
     .size-btn.active {
-      background: #333;
-      color: #fff;
+      background: #4a3525;
+      color: #fdf9f0;
+      border-color: #4a3525;
     }
     .canvas-actions {
       display: flex;
@@ -273,27 +297,29 @@
       justify-content: space-between;
       font-size: 0.85rem;
       font-weight: bold;
-      color: #555;
+      color: #5c4738;
       margin-bottom: 6px;
-      background: #f8f9fa;
+      background: #f2e8d5;
+      border: 1px solid #d6c6ab;
       padding: 6px 10px;
       border-radius: 8px;
     }
     .turn-banner {
-      background: #e7f5ff;
-      color: #1864ab;
+      background: #3d6b59;
+      color: #fffdf9;
       font-weight: bold;
       text-align: center;
       padding: 6px 8px;
       border-radius: 8px;
       margin-bottom: 8px;
       font-size: 0.9rem;
+      letter-spacing: 0.02em;
     }
     .card-area {
       width: 100%;
       aspect-ratio: 1 / 1;
       max-height: 360px;
-      border: 4px solid #333;
+      border: 4px solid #5c4738;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -304,16 +330,15 @@
       overflow: hidden;
       background-color: #ffffff;
       user-select: none;
+      box-shadow: 0 4px 10px rgba(74, 53, 37, 0.14);
     }
     .card-area.back {
-      background: repeating-linear-gradient(
-        45deg,
-        #ff6b6b,
-        #ff6b6b 15px,
-        #ff8787 15px,
-        #ff8787 30px
-      );
-      color: #fff;
+      background-color: #2f5446;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 12px, transparent 12px, transparent 24px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 12px, transparent 12px, transparent 24px);
+      color: #f4ebd9;
+      border-color: #4a3525;
     }
     .card-area img {
       width: 96%;
@@ -333,25 +358,26 @@
       top: 8px;
       left: 8px;
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 0.78rem;
       font-weight: bold;
-      color: #fff;
+      color: #fffdf9;
       z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
     }
     .badge-new {
-      background-color: #ff9f43;
+      background-color: #d4882a;
     }
     .badge-known {
-      background-color: #ee5253;
+      background-color: #b83b2a;
     }
     .answer-overlay {
       position: absolute;
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(34, 34, 34, 0.88);
-      color: #fff;
+      background: rgba(59, 47, 47, 0.92);
+      color: #fdf9f0;
       padding: 6px 14px;
       border-radius: 20px;
       font-weight: bold;
@@ -377,8 +403,9 @@
     }
     .game-controls .btn-answer {
       flex: 1;
-      background-color: #868e96;
-      color: #fff;
+      background-color: #7d6b5d;
+      color: #fffdf9;
+      border-bottom: 4px solid #594b40;
       font-size: 0.85rem;
       padding: 10px 6px;
     }
@@ -389,9 +416,10 @@
       margin-top: 6px;
     }
     .player-score-btn {
-      background: #f1f3f5;
-      color: #333;
-      border: 2px solid #dee2e6;
+      background: #f5ede0;
+      color: #3b2f2f;
+      border: 2px solid #c9b99e;
+      border-bottom: 4px solid #b09c7e;
       padding: 7px 6px;
       display: flex;
       flex-direction: column;
@@ -404,12 +432,12 @@
     }
     .player-score-btn .p-pts {
       font-size: 1.05rem;
-      color: #d9534f;
+      color: #c85a32;
     }
     .action-hint {
       text-align: center;
       font-size: 0.8rem;
-      color: #666;
+      color: #6b5645;
       margin: 4px 0;
     }
 
@@ -423,14 +451,16 @@
       display: flex;
       justify-content: space-between;
       padding: 10px 12px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px dashed #d4c3a7;
       font-size: 1.02rem;
       font-weight: bold;
+      color: #4a3525;
     }
     .result-list li:first-child {
-      background: #fff9db;
+      background: #f4e3b8;
+      border: 1px solid #d9bc73;
       border-radius: 8px;
-      color: #e67700;
+      color: #7a5200;
     }
     .char-gallery {
       display: grid;
@@ -439,11 +469,11 @@
       margin-top: 10px;
     }
     .gallery-item {
-      border: 1px solid #ddd;
+      border: 2px solid #cbbba0;
       border-radius: 10px;
       padding: 8px;
       text-align: center;
-      background: #fafafa;
+      background: #f7f0e4;
     }
     .gallery-item img {
       width: 100%;
@@ -451,17 +481,17 @@
       object-fit: contain;
       background: #fff;
       border-radius: 6px;
-      border: 1px solid #eee;
+      border: 1px solid #dfd3be;
     }
     .gallery-name {
       font-weight: bold;
       font-size: 0.88rem;
       margin-top: 6px;
-      color: #222;
+      color: #3b2f2f;
     }
     .gallery-author {
       font-size: 0.74rem;
-      color: #777;
+      color: #7a6652;
       margin-top: 2px;
     }
     .result-actions {
@@ -525,7 +555,7 @@
   <!-- 2. お絵描き前のワンクッション画面 -->
   <div id="handoff-screen" class="screen">
     <div class="handoff-box">
-      <div class="handoff-icon">📱</div>
+      <div class="handoff-icon">🃏</div>
       <div class="handoff-title" id="handoff-title">次は 〇〇 さんの番！</div>
       <div class="handoff-sub" id="handoff-sub">
         スマホを受け取ったら下のボタンを押してください。<br>
@@ -540,7 +570,7 @@
     <div class="draw-header">
       <div>
         <div class="drawer-name" id="drawer-title">〇〇 のターン</div>
-        <div style="font-size: 0.8rem; color: #666;" id="draw-progress">1 / 6 枚目</div>
+        <div style="font-size: 0.78rem; color: #7a6652;" id="draw-progress">1 / 6 枚目</div>
       </div>
       <div class="timer-badge" id="draw-timer">60秒</div>
     </div>
@@ -551,10 +581,11 @@
 
     <div class="tool-row">
       <div class="color-palette" id="color-palette">
-        <button class="color-btn active" style="background:#222222;" data-color="#222222" title="黒"></button>
-        <button class="color-btn" style="background:#e03131;" data-color="#e03131" title="赤"></button>
-        <button class="color-btn" style="background:#1971c2;" data-color="#1971c2" title="青"></button>
+        <button class="color-btn active" style="background:#2b2623;" data-color="#2b2623" title="黒"></button>
+        <button class="color-btn" style="background:#d63939;" data-color="#d63939" title="赤"></button>
+        <button class="color-btn" style="background:#1c7ed6;" data-color="#1c7ed6" title="青"></button>
         <button class="color-btn" style="background:#2f9e44;" data-color="#2f9e44" title="緑"></button>
+        <button class="color-btn" style="background:#eab308;" data-color="#eab308" title="黄"></button>
         <button class="color-btn" style="background:#f08c00;" data-color="#f08c00" title="オレンジ"></button>
         <button class="color-btn" style="background:#9c36b5;" data-color="#9c36b5" title="紫"></button>
         <button class="color-btn eraser-btn" data-color="#ffffff" title="消しゴム">🧽</button>
@@ -585,9 +616,8 @@
       次は 〇〇 さんがめくる番！
     </div>
 
-    <!-- 誤タップ防止のためカード画像のonclickは削除 -->
     <div id="card-display" class="card-area back">
-      <div style="font-size: 1.25rem; font-weight: bold;">下のボタンでめくる</div>
+      <div style="font-size: 1.2rem; font-weight: bold;">下のボタンでめくる</div>
     </div>
 
     <div id="memo-area" class="name-memo-box" style="display: none;">
@@ -619,7 +649,7 @@
     <h1>🎉 結果発表！</h1>
     <ul class="result-list" id="result-list"></ul>
 
-    <div style="font-weight: bold; font-size: 0.95rem; margin-top: 14px;">
+    <div style="font-weight: bold; font-size: 0.95rem; margin-top: 14px; color: #4a3525;">
       今回生まれたキャラ＆作者一覧
     </div>
     <div class="char-gallery" id="char-gallery"></div>
@@ -652,7 +682,7 @@
     const canvas = document.getElementById("draw-canvas");
     const ctx = canvas.getContext("2d");
     let isDrawing = false;
-    let currentColor = "#222222";
+    let currentColor = "#2b2623";
     let currentSize = 9;
     let historyStack = [];
 
@@ -742,9 +772,9 @@
       document.getElementById("draw-progress").textContent = `全体進捗：${currentTaskIdx + 1} / ${drawTasks.length} 枚目`;
 
       // ペン色を黒にリセット
-      currentColor = "#222222";
+      currentColor = "#2b2623";
       document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
-      document.querySelector('.color-btn[data-color="#222222"]').classList.add("active");
+      document.querySelector('.color-btn[data-color="#2b2623"]').classList.add("active");
 
       clearCanvas();
       historyStack = [];
@@ -834,7 +864,6 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = currentColor;
-        // 消しゴム（白）のときは少し太めにして消しやすくする
         ctx.lineWidth = currentColor === "#ffffff" ? currentSize * 1.8 : currentSize;
         ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
         ctx.stroke();
@@ -921,7 +950,7 @@
 
       const cardDisplay = document.getElementById("card-display");
       cardDisplay.className = "card-area back";
-      cardDisplay.innerHTML = '<div style="font-size: 1.25rem; font-weight: bold;">下のボタンでめくる</div>';
+      cardDisplay.innerHTML = '<div style="font-size: 1.2rem; font-weight: bold;">下のボタンでめくる</div>';
       document.getElementById("memo-area").style.display = "none";
       document.getElementById("answer-btn").style.display = "none";
       document.getElementById("next-btn").textContent = "最初のカードをめくる";
@@ -956,7 +985,6 @@
 
       const cardDisplay = document.getElementById("card-display");
       cardDisplay.className = "card-area";
-      // ポップアニメーション再発火
       void cardDisplay.offsetWidth;
       cardDisplay.classList.add("card-pop");
 
@@ -969,7 +997,6 @@
         <img src="${charObj.dataUrl}" alt="キャラ">
       `;
 
-      // メモ欄＆答えを見るボタン制御
       const memoArea = document.getElementById("memo-area");
       const nameInput = document.getElementById("char-name-input");
       const answerBtn = document.getElementById("answer-btn");
@@ -981,7 +1008,6 @@
         memoArea.style.display = "none";
       }
 
-      // 2回目以降かつメモ機能ONなら「答えを見る」ボタンを表示
       if (!isFirstTime && enableMemo) {
         answerBtn.style.display = "block";
       } else {
@@ -1021,7 +1047,6 @@
       const charObj = characters[currentCardId];
       const cardDisplay = document.getElementById("card-display");
 
-      // すでに表示済みなら重複追加しない
       if (cardDisplay.querySelector(".answer-overlay")) return;
 
       const label = charObj.name ? `答え：${charObj.name}` : "答え：（メモ未登録）";
@@ -1113,13 +1138,13 @@
       exportCanvas.height = headerH + pad * (rows + 1) + cardH * rows;
       const ectx = exportCanvas.getContext("2d");
 
-      // 背景
-      ectx.fillStyle = "#f4f1ea";
+      // クラフト調背景
+      ectx.fillStyle = "#e6dcc8";
       ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
 
       // タイトル
-      ectx.fillStyle = "#d9534f";
-      ectx.font = "bold 30px sans-serif";
+      ectx.fillStyle = "#4a3525";
+      ectx.font = "bold 28px sans-serif";
       ectx.textAlign = "center";
       ectx.fillText("🎨 お絵描きナンジャモンジャ キャラ図鑑", exportCanvas.width / 2, 52);
 
@@ -1130,25 +1155,26 @@
         const x = pad + col * (cardW + pad);
         const y = headerH + pad + row * (cardH + pad);
 
-        // カード枠
-        ectx.fillStyle = "#ffffff";
+        // 厚紙カード枠
+        ectx.fillStyle = "#fdf9f0";
         ectx.fillRect(x, y, cardW, cardH);
-        ectx.strokeStyle = "#cccccc";
-        ectx.lineWidth = 3;
+        ectx.strokeStyle = "#5c4738";
+        ectx.lineWidth = 4;
         ectx.strokeRect(x, y, cardW, cardH);
 
         const img = new Image();
         img.onload = () => {
+          ectx.fillStyle = "#ffffff";
+          ectx.fillRect(x + 15, y + 15, cardW - 30, cardW - 30);
           ectx.drawImage(img, x + 15, y + 15, cardW - 30, cardW - 30);
 
-          // 名前と作者
           const savedName = c.name || `キャラ No.${idx + 1}`;
-          ectx.fillStyle = "#222222";
+          ectx.fillStyle = "#3b2f2f";
           ectx.font = "bold 20px sans-serif";
           ectx.textAlign = "center";
           ectx.fillText(savedName, x + cardW / 2, y + cardW + 12, cardW - 20);
 
-          ectx.fillStyle = "#666666";
+          ectx.fillStyle = "#7a6652";
           ectx.font = "15px sans-serif";
           ectx.fillText(`作：${c.author}`, x + cardW / 2, y + cardW + 36, cardW - 20);
 
