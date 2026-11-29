@@ -32,7 +32,7 @@
       max-width: 440px;
       background: #fff;
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .screen.active {
@@ -40,25 +40,37 @@
     }
     /* 共通フォーム・ボタン */
     .setting-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .setting-group label {
       display: block;
       font-weight: bold;
       margin-bottom: 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+    .setting-row {
+      display: flex;
+      gap: 10px;
+    }
+    .setting-row > div {
+      flex: 1;
     }
     .player-input-row {
       display: flex;
       gap: 8px;
       margin-bottom: 8px;
     }
-    input[type="text"] {
-      flex: 1;
+    input[type="text"], select {
+      width: 100%;
       padding: 10px 12px;
       border: 2px solid #ddd;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .player-input-row input[type="text"] {
+      flex: 1;
+      width: auto;
     }
     button {
       border: none;
@@ -77,11 +89,17 @@
       color: #fff;
       width: 100%;
       font-size: 1.02rem;
-      padding: 11px;
+      padding: 12px;
     }
     .btn-secondary {
       background-color: #4ecdc4;
       color: #fff;
+    }
+    .btn-outline {
+      background-color: #fff;
+      color: #555;
+      border: 2px solid #ccc;
+      width: 100%;
     }
     .btn-gray {
       background-color: #e9ecef;
@@ -115,10 +133,32 @@
       background: #fff9db;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #664d03;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       line-height: 1.45;
+    }
+
+    /* ワンクッション待機画面 */
+    .handoff-box {
+      text-align: center;
+      padding: 36px 12px;
+    }
+    .handoff-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+    .handoff-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #2b2d42;
+      margin-bottom: 8px;
+    }
+    .handoff-sub {
+      font-size: 0.92rem;
+      color: #666;
+      margin-bottom: 28px;
+      line-height: 1.5;
     }
 
     /* お絵描き画面 */
@@ -182,6 +222,7 @@
     .color-palette {
       display: flex;
       gap: 6px;
+      align-items: center;
     }
     .color-btn {
       width: 28px;
@@ -190,6 +231,14 @@
       padding: 0;
       border: 2px solid #fff;
       box-shadow: 0 0 0 1px #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .color-btn.eraser-btn {
+      background: #ffffff;
+      border: 1px solid #aaa;
     }
     .color-btn.active {
       box-shadow: 0 0 0 3px #333;
@@ -212,7 +261,7 @@
     .canvas-actions {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .canvas-actions button {
       flex: 1;
@@ -265,12 +314,19 @@
         #ff8787 30px
       );
       color: #fff;
-      cursor: pointer;
     }
     .card-area img {
       width: 96%;
       height: 96%;
       object-fit: contain;
+      pointer-events: none;
+    }
+    .card-pop {
+      animation: cardPop 0.18s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes cardPop {
+      0% { transform: scale(0.86); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
     }
     .badge {
       position: absolute;
@@ -289,10 +345,42 @@
     .badge-known {
       background-color: #ee5253;
     }
+    .answer-overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(34, 34, 34, 0.88);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      z-index: 3;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .name-memo-box {
       display: flex;
       gap: 6px;
       margin-bottom: 8px;
+    }
+    .game-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .game-controls .btn-primary {
+      flex: 2;
+    }
+    .game-controls .btn-answer {
+      flex: 1;
+      background-color: #868e96;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 10px 6px;
     }
     .score-grid {
       display: grid;
@@ -329,14 +417,14 @@
     .result-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
     .result-list li {
       display: flex;
       justify-content: space-between;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-bottom: 1px solid #eee;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: bold;
     }
     .result-list li:first-child {
@@ -367,14 +455,20 @@
     }
     .gallery-name {
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-top: 6px;
       color: #222;
     }
     .gallery-author {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #777;
       margin-top: 2px;
+    }
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
     }
   </style>
 </head>
@@ -386,7 +480,7 @@
 
     <div class="info-box">
       <strong>遊び方：</strong><br>
-      ① 1人2枚ずつ（制限時間60秒）謎の生き物を描きます。<br>
+      ① スマホを回して制限時間内に謎の生き物を描きます。<br>
       ② 描いた絵がシャッフルされて山札になります。<br>
       ③ めくった人が名前をつけ、2回目以降は早く叫んだ人が獲得！
     </div>
@@ -400,6 +494,24 @@
       <div class="player-tags" id="player-tags"></div>
     </div>
 
+    <div class="setting-group setting-row">
+      <div>
+        <label>1人あたりの枚数</label>
+        <select id="cards-per-player">
+          <option value="1">1枚（サクッと）</option>
+          <option value="2" selected>2枚（おすすめ）</option>
+        </select>
+      </div>
+      <div>
+        <label>お絵描き制限時間</label>
+        <select id="draw-time-limit">
+          <option value="30">30秒（ハイテンポ）</option>
+          <option value="45">45秒（ちょうどいい）</option>
+          <option value="60" selected>60秒（じっくり）</option>
+        </select>
+      </div>
+    </div>
+
     <div class="setting-group">
       <label>
         <input type="checkbox" id="enable-memo" checked>
@@ -410,7 +522,20 @@
     <button class="btn-primary" onclick="startDrawingPhase()">お絵描きタイムへ進む！</button>
   </div>
 
-  <!-- 2. お絵描きフェーズ画面 -->
+  <!-- 2. お絵描き前のワンクッション画面 -->
+  <div id="handoff-screen" class="screen">
+    <div class="handoff-box">
+      <div class="handoff-icon">📱</div>
+      <div class="handoff-title" id="handoff-title">次は 〇〇 さんの番！</div>
+      <div class="handoff-sub" id="handoff-sub">
+        スマホを受け取ったら下のボタンを押してください。<br>
+        ボタンを押すとタイマーがスタートします。
+      </div>
+      <button class="btn-primary" onclick="beginActualDrawing()">描き始める！</button>
+    </div>
+  </div>
+
+  <!-- 3. お絵描きフェーズ画面 -->
   <div id="draw-screen" class="screen">
     <div class="draw-header">
       <div>
@@ -426,17 +551,18 @@
 
     <div class="tool-row">
       <div class="color-palette" id="color-palette">
-        <button class="color-btn active" style="background:#222222;" data-color="#222222"></button>
-        <button class="color-btn" style="background:#e03131;" data-color="#e03131"></button>
-        <button class="color-btn" style="background:#1971c2;" data-color="#1971c2"></button>
-        <button class="color-btn" style="background:#2f9e44;" data-color="#2f9e44"></button>
-        <button class="color-btn" style="background:#f08c00;" data-color="#f08c00"></button>
-        <button class="color-btn" style="background:#9c36b5;" data-color="#9c36b5"></button>
+        <button class="color-btn active" style="background:#222222;" data-color="#222222" title="黒"></button>
+        <button class="color-btn" style="background:#e03131;" data-color="#e03131" title="赤"></button>
+        <button class="color-btn" style="background:#1971c2;" data-color="#1971c2" title="青"></button>
+        <button class="color-btn" style="background:#2f9e44;" data-color="#2f9e44" title="緑"></button>
+        <button class="color-btn" style="background:#f08c00;" data-color="#f08c00" title="オレンジ"></button>
+        <button class="color-btn" style="background:#9c36b5;" data-color="#9c36b5" title="紫"></button>
+        <button class="color-btn eraser-btn" data-color="#ffffff" title="消しゴム">🧽</button>
       </div>
       <div class="size-palette" id="size-palette">
         <button class="size-btn" data-size="4">細</button>
         <button class="size-btn active" data-size="9">中</button>
-        <button class="size-btn" data-size="18">太</button>
+        <button class="size-btn" data-size="20">太</button>
       </div>
     </div>
 
@@ -448,7 +574,7 @@
     <button class="btn-primary" onclick="finishCurrentDrawing()">描き終わった！次へ</button>
   </div>
 
-  <!-- 3. ゲーム本編画面 -->
+  <!-- 4. ゲーム本編画面 -->
   <div id="game-screen" class="screen">
     <div class="status-bar">
       <span>残り山札: <strong id="deck-count">0</strong>枚</span>
@@ -459,8 +585,9 @@
       次は 〇〇 さんがめくる番！
     </div>
 
-    <div id="card-display" class="card-area back" onclick="drawCard()">
-      <div style="font-size: 1.4rem; font-weight: bold;">タップしてめくる</div>
+    <!-- 誤タップ防止のためカード画像のonclickは削除 -->
+    <div id="card-display" class="card-area back">
+      <div style="font-size: 1.25rem; font-weight: bold;">下のボタンでめくる</div>
     </div>
 
     <div id="memo-area" class="name-memo-box" style="display: none;">
@@ -469,12 +596,17 @@
     </div>
 
     <div id="action-instruction" class="action-hint">
-      カードをタップして最初の1枚をめくろう！
+      下のボタンを押して最初の1枚をめくろう！
     </div>
 
-    <button id="next-btn" class="btn-primary" onclick="drawCard()" style="margin-bottom: 6px;">
-      次のカードをめくる
-    </button>
+    <div class="game-controls">
+      <button id="next-btn" class="btn-primary" onclick="drawCard()">
+        最初のカードをめくる
+      </button>
+      <button id="answer-btn" class="btn-answer" onclick="revealAnswer()" style="display: none;">
+        💡 答えを見る
+      </button>
+    </div>
 
     <div class="action-hint" style="margin-top: 6px; font-weight: bold;">
       ▼ 名前を叫んで正解した人をタップ（場の枚数を獲得）
@@ -482,7 +614,7 @@
     <div class="score-grid" id="score-grid"></div>
   </div>
 
-  <!-- 4. リザルト画面 -->
+  <!-- 5. リザルト画面 -->
   <div id="result-screen" class="screen">
     <h1>🎉 結果発表！</h1>
     <ul class="result-list" id="result-list"></ul>
@@ -492,18 +624,25 @@
     </div>
     <div class="char-gallery" id="char-gallery"></div>
 
-    <button class="btn-primary" onclick="resetToSetup()" style="margin-top: 20px;">
-      最初の画面に戻る
-    </button>
+    <div class="result-actions">
+      <button class="btn-secondary" onclick="downloadGalleryImage()" style="width: 100%; padding: 12px;">
+        📸 キャラ図鑑を1枚の画像で保存
+      </button>
+      <button class="btn-primary" onclick="resetToSetup()">
+        最初の画面に戻る
+      </button>
+    </div>
   </div>
 
   <script>
     let players = ["プレイヤー1", "プレイヤー2", "プレイヤー3"];
     let scores = {};
     let enableMemo = true;
+    let cardsPerPlayer = 2;
+    let drawTimeLimit = 60;
 
     // お絵描き管理用
-    let drawTasks = []; // [{ author: "名前", round: 1 }, ...]
+    let drawTasks = [];
     let currentTaskIdx = 0;
     let timerInterval = null;
     let timeLeft = 60;
@@ -526,6 +665,11 @@
 
     renderPlayerTags();
     setupCanvasEvents();
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
 
     // --- プレイヤー設定 ---
     function addPlayer() {
@@ -564,35 +708,53 @@
     // --- お絵描きフェーズ ---
     function startDrawingPhase() {
       enableMemo = document.getElementById("enable-memo").checked;
+      cardsPerPlayer = parseInt(document.getElementById("cards-per-player").value, 10);
+      drawTimeLimit = parseInt(document.getElementById("draw-time-limit").value, 10);
+
       characters = [];
       drawTasks = [];
 
-      // 1人2枚ずつタスク作成（1周目→2周目）
-      for (let round = 1; round <= 2; round++) {
+      for (let round = 1; round <= cardsPerPlayer; round++) {
         players.forEach(p => {
           drawTasks.push({ author: p, round: round });
         });
       }
 
       currentTaskIdx = 0;
-      document.getElementById("setup-screen").classList.remove("active");
-      document.getElementById("draw-screen").classList.add("active");
-
-      loadCurrentDrawTask();
+      showHandoffScreen();
     }
 
-    function loadCurrentDrawTask() {
+    function showHandoffScreen() {
+      clearInterval(timerInterval);
       const task = drawTasks[currentTaskIdx];
-      document.getElementById("drawer-title").textContent = `🎨 ${task.author} のターン（${task.round}枚目）`;
+      document.getElementById("handoff-title").textContent =
+        `次は「${task.author}」さんの番！（${task.round}枚目）`;
+      document.getElementById("handoff-sub").innerHTML =
+        `全体進捗：${currentTaskIdx + 1} / ${drawTasks.length} 枚目<br>` +
+        `スマホを受け取ったら「描き始める！」を押してください。<br>` +
+        `（制限時間：${drawTimeLimit}秒）`;
+      showScreen("handoff-screen");
+    }
+
+    function beginActualDrawing() {
+      const task = drawTasks[currentTaskIdx];
+      document.getElementById("drawer-title").textContent = `🎨 ${task.author}（${task.round}枚目）`;
       document.getElementById("draw-progress").textContent = `全体進捗：${currentTaskIdx + 1} / ${drawTasks.length} 枚目`;
+
+      // ペン色を黒にリセット
+      currentColor = "#222222";
+      document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+      document.querySelector('.color-btn[data-color="#222222"]').classList.add("active");
 
       clearCanvas();
       historyStack = [];
       saveHistory();
 
-      // タイマー開始（60秒）
+      showScreen("draw-screen");
+
+      // タイマー開始
       clearInterval(timerInterval);
-      timeLeft = 60;
+      timeLeft = drawTimeLimit;
       updateTimerDisplay();
       timerInterval = setInterval(() => {
         timeLeft--;
@@ -629,7 +791,7 @@
 
       currentTaskIdx++;
       if (currentTaskIdx < drawTasks.length) {
-        loadCurrentDrawTask();
+        showHandoffScreen();
       } else {
         startGame();
       }
@@ -637,7 +799,6 @@
 
     // --- キャンバス操作 ---
     function setupCanvasEvents() {
-      // 色選択
       document.querySelectorAll(".color-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
@@ -646,7 +807,6 @@
         });
       });
 
-      // 太さ選択
       document.querySelectorAll(".size-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
@@ -674,8 +834,8 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = currentColor;
-        ctx.lineWidth = currentSize;
-        // 点打ち対応
+        // 消しゴム（白）のときは少し太めにして消しやすくする
+        ctx.lineWidth = currentColor === "#ffffff" ? currentSize * 1.8 : currentSize;
         ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
         ctx.stroke();
       };
@@ -736,7 +896,6 @@
       scores = {};
       players.forEach(p => scores[p] = 0);
 
-      // めくる順番をランダムシャッフル
       turnOrder = [...players];
       for (let i = turnOrder.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -744,7 +903,6 @@
       }
       turnIndex = 0;
 
-      // 山札作成（各キャラ4枚ずつ）
       deck = [];
       characters.forEach(c => {
         for (let copy = 0; copy < 4; copy++) {
@@ -759,14 +917,14 @@
       poolCount = 0;
       currentCardId = null;
 
-      document.getElementById("draw-screen").classList.remove("active");
-      document.getElementById("result-screen").classList.remove("active");
-      document.getElementById("game-screen").classList.add("active");
+      showScreen("game-screen");
 
       const cardDisplay = document.getElementById("card-display");
       cardDisplay.className = "card-area back";
-      cardDisplay.innerHTML = '<div style="font-size: 1.4rem; font-weight: bold;">タップしてめくる</div>';
+      cardDisplay.innerHTML = '<div style="font-size: 1.25rem; font-weight: bold;">下のボタンでめくる</div>';
       document.getElementById("memo-area").style.display = "none";
+      document.getElementById("answer-btn").style.display = "none";
+      document.getElementById("next-btn").textContent = "最初のカードをめくる";
 
       updateTurnBanner();
       updateStatus();
@@ -798,6 +956,9 @@
 
       const cardDisplay = document.getElementById("card-display");
       cardDisplay.className = "card-area";
+      // ポップアニメーション再発火
+      void cardDisplay.offsetWidth;
+      cardDisplay.classList.add("card-pop");
 
       const badgeHtml = isFirstTime
         ? `<div class="badge badge-new">✨ 初登場！「${drawer}」が命名！</div>`
@@ -808,13 +969,23 @@
         <img src="${charObj.dataUrl}" alt="キャラ">
       `;
 
+      // メモ欄＆答えを見るボタン制御
       const memoArea = document.getElementById("memo-area");
       const nameInput = document.getElementById("char-name-input");
+      const answerBtn = document.getElementById("answer-btn");
+
       if (enableMemo && isFirstTime) {
         memoArea.style.display = "flex";
         nameInput.value = "";
       } else {
         memoArea.style.display = "none";
+      }
+
+      // 2回目以降かつメモ機能ONなら「答えを見る」ボタンを表示
+      if (!isFirstTime && enableMemo) {
+        answerBtn.style.display = "block";
+      } else {
+        answerBtn.style.display = "none";
       }
 
       const inst = document.getElementById("action-instruction");
@@ -843,6 +1014,21 @@
         document.getElementById("memo-area").style.display = "none";
         document.getElementById("action-instruction").textContent = `「${val}」で記録しました！次の人へ`;
       }
+    }
+
+    function revealAnswer() {
+      if (currentCardId === null) return;
+      const charObj = characters[currentCardId];
+      const cardDisplay = document.getElementById("card-display");
+
+      // すでに表示済みなら重複追加しない
+      if (cardDisplay.querySelector(".answer-overlay")) return;
+
+      const label = charObj.name ? `答え：${charObj.name}` : "答え：（メモ未登録）";
+      const overlay = document.createElement("div");
+      overlay.className = "answer-overlay";
+      overlay.textContent = label;
+      cardDisplay.appendChild(overlay);
     }
 
     function awardPoints(playerName) {
@@ -886,8 +1072,7 @@
     }
 
     function endGame() {
-      document.getElementById("game-screen").classList.remove("active");
-      document.getElementById("result-screen").classList.add("active");
+      showScreen("result-screen");
 
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
       const list = document.getElementById("result-list");
@@ -914,11 +1099,74 @@
       });
     }
 
+    // --- キャラ図鑑を1枚のPNG画像として生成・ダウンロード ---
+    function downloadGalleryImage() {
+      const cols = 2;
+      const rows = Math.ceil(characters.length / cols);
+      const cardW = 300;
+      const cardH = 350;
+      const pad = 24;
+      const headerH = 80;
+
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = pad * (cols + 1) + cardW * cols;
+      exportCanvas.height = headerH + pad * (rows + 1) + cardH * rows;
+      const ectx = exportCanvas.getContext("2d");
+
+      // 背景
+      ectx.fillStyle = "#f4f1ea";
+      ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      // タイトル
+      ectx.fillStyle = "#d9534f";
+      ectx.font = "bold 30px sans-serif";
+      ectx.textAlign = "center";
+      ectx.fillText("🎨 お絵描きナンジャモンジャ キャラ図鑑", exportCanvas.width / 2, 52);
+
+      let loadedCount = 0;
+      characters.forEach((c, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = pad + col * (cardW + pad);
+        const y = headerH + pad + row * (cardH + pad);
+
+        // カード枠
+        ectx.fillStyle = "#ffffff";
+        ectx.fillRect(x, y, cardW, cardH);
+        ectx.strokeStyle = "#cccccc";
+        ectx.lineWidth = 3;
+        ectx.strokeRect(x, y, cardW, cardH);
+
+        const img = new Image();
+        img.onload = () => {
+          ectx.drawImage(img, x + 15, y + 15, cardW - 30, cardW - 30);
+
+          // 名前と作者
+          const savedName = c.name || `キャラ No.${idx + 1}`;
+          ectx.fillStyle = "#222222";
+          ectx.font = "bold 20px sans-serif";
+          ectx.textAlign = "center";
+          ectx.fillText(savedName, x + cardW / 2, y + cardW + 12, cardW - 20);
+
+          ectx.fillStyle = "#666666";
+          ectx.font = "15px sans-serif";
+          ectx.fillText(`作：${c.author}`, x + cardW / 2, y + cardW + 36, cardW - 20);
+
+          loadedCount++;
+          if (loadedCount === characters.length) {
+            const link = document.createElement("a");
+            link.download = "nanjamonja_zukan.png";
+            link.href = exportCanvas.toDataURL("image/png");
+            link.click();
+          }
+        };
+        img.src = c.dataUrl;
+      });
+    }
+
     function resetToSetup() {
       clearInterval(timerInterval);
-      document.getElementById("result-screen").classList.remove("active");
-      document.getElementById("draw-screen").classList.remove("active");
-      document.getElementById("setup-screen").classList.add("active");
+      showScreen("setup-screen");
     }
   </script>
 </body>
