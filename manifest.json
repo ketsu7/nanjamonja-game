@@ -1,0 +1,16 @@
+{
+  "name": "お絵描きナンジャモンジャ",
+  "short_name": "お絵描きゲーム",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e6dcc8",
+  "theme_color": "#5c4738",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
