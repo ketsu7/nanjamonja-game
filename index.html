@@ -1273,6 +1273,10 @@
       clearInterval(timerInterval);
       showScreen("setup-screen");
     }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
   </script>
 </body>
 </html>
